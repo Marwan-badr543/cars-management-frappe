@@ -1,0 +1,132 @@
+{
+ "actions": [],
+ "allow_guest_to_view": 1,
+ "allow_rename": 1,
+ "autoname": "format:{make}-{model}-{year}-{###}",
+ "creation": "2026-05-12 17:04:23.832528",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "main_info_section",
+  "make",
+  "model",
+  "year",
+  "column_break_tyki",
+  "license_plat",
+  "color",
+  "is_published",
+  "route",
+  "section_break_jjex",
+  "number_owned",
+  "column_break_ybav",
+  "available"
+ ],
+ "fields": [
+  {
+   "fieldname": "make",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Make",
+   "reqd": 1
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Model",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Year",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_tyki",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "license_plat",
+   "fieldtype": "Data",
+   "label": "License Plat"
+  },
+  {
+   "default": "White",
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "label": "Color"
+  },
+  {
+   "fieldname": "number_owned",
+   "fieldtype": "Int",
+   "label": "Number owned"
+  },
+  {
+   "default": "0",
+   "fieldname": "available",
+   "fieldtype": "Check",
+   "label": "Available",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_jjex",
+   "fieldtype": "Section Break",
+   "label": "Additional Info"
+  },
+  {
+   "fieldname": "column_break_ybav",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "main_info_section",
+   "fieldtype": "Section Break",
+   "label": "Main Info"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_published",
+   "fieldtype": "Check",
+   "label": "Is Published"
+  },
+  {
+   "fieldname": "route",
+   "fieldtype": "Autocomplete",
+   "label": "Route"
+  }
+ ],
+ "grid_page_length": 50,
+ "has_web_view": 1,
+ "index_web_pages_for_search": 1,
+ "is_published_field": "is_published",
+ "links": [],
+ "modified": "2026-05-16 12:34:58.788170",
+ "modified_by": "Administrator",
+ "module": "Cars Management",
+ "name": "Vehicle",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "route": "cars",
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

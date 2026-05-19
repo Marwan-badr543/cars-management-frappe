@@ -1,0 +1,29 @@
+{
+ "attach_files": "",
+ "attach_print": 0,
+ "channel": "Email",
+ "creation": "2026-05-17 11:40:25.761102",
+ "days_in_advance": 0,
+ "docstatus": 0,
+ "doctype": "Notification",
+ "document_type": "Bokking",
+ "enabled": 1,
+ "event": "New",
+ "idx": 0,
+ "is_standard": 1,
+ "message": "<h2>A new booking has arribed</h2>\n\n<a href = \"http://library.localhost:8000/app/\">Click here to view</a>",
+ "message_type": "HTML",
+ "modified": "2026-05-17 11:49:48.554294",
+ "modified_by": "Administrator",
+ "module": "Cars Management",
+ "name": "New booking",
+ "owner": "Administrator",
+ "recipients": [
+  {
+   "receiver_by_role": "All"
+  }
+ ],
+ "send_system_notification": 0,
+ "send_to_all_assignees": 0,
+ "subject": "{{doc.customer_name}} booked a vehicle!"
+}
