@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:driver_name",
+ "creation": "2026-05-11 22:42:05.833820",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "driver_name",
+  "driver_license",
+  "phone_number",
+  "say_hello",
+  "column_break_fsco",
+  "name_phone",
+  "enabled",
+  "available",
+  "html_field"
+ ],
+ "fields": [
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Driver Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "driver_license",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Driver License",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_fsco",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Data",
+   "label": "Phone number"
+  },
+  {
+   "default": "0",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "fieldname": "name_phone",
+   "fieldtype": "Data",
+   "is_virtual": 1,
+   "label": "Name phone"
+  },
+  {
+   "default": "1",
+   "fieldname": "available",
+   "fieldtype": "Check",
+   "label": "Available",
+   "read_only": 1
+  },
+  {
+   "default": "<h1>Hello there</h1><h1></h1>",
+   "fieldname": "html_field",
+   "fieldtype": "HTML",
+   "label": "html field"
+  },
+  {
+   "fieldname": "say_hello",
+   "fieldtype": "Button",
+   "label": "Say Hello"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-19 11:37:37.633876",
+ "modified_by": "Administrator",
+ "module": "Cars Management",
+ "name": "Drivers",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "select": 1,
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "driver_name"
+}

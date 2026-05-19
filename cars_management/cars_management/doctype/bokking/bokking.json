@@ -1,0 +1,123 @@
+{
+ "actions": [],
+ "autoname": "format:BO-{DD}-{MM}-{YYYY}-{customer_name}-{###}",
+ "creation": "2026-05-13 17:17:44.285817",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_p80k",
+  "customer_name",
+  "customer_phone",
+  "status",
+  "column_break_yjui",
+  "pickup_time",
+  "vehicle",
+  "driver",
+  "section_break_asht",
+  "address_pickup",
+  "column_break_mlzy",
+  "address_destination"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_p80k",
+   "fieldtype": "Section Break",
+   "label": "Customer Info"
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Customer Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer_phone",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Customer Phone",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_yjui",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_asht",
+   "fieldtype": "Section Break",
+   "label": "Address Data"
+  },
+  {
+   "fieldname": "address_pickup",
+   "fieldtype": "Small Text",
+   "label": "Address Pickup"
+  },
+  {
+   "fieldname": "column_break_mlzy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "address_destination",
+   "fieldtype": "Small Text",
+   "label": "Address Destination"
+  },
+  {
+   "fieldname": "pickup_time",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Pickup Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Vehicle",
+   "options": "Vehicle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "label": "Driver",
+   "options": "Drivers",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nAccepted\nRejected",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-05-15 14:44:45.496515",
+ "modified_by": "Administrator",
+ "module": "Cars Management",
+ "name": "Bokking",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

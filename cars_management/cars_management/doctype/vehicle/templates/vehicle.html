@@ -1,0 +1,441 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="vehicle-container">
+    <div class="vehicle-hero">
+        <div class="hero-content">
+            <span class="hero-year">{{ doc.year }}</span>
+            <h1 class="hero-title">{{ doc.make }} <span class="model-highlight">{{ doc.model }}</span></h1>
+            <p class="hero-subtitle">Premium Vehicle Detail</p>
+            <div class="hero-actions" style="margin-top: 2rem;">
+                <a href="/booking-form/new?vehicle={{ doc.name | urlencode }}" class="btn-book">
+                    <i class="fas fa-calendar-check" style="margin-right: 8px;"></i> Book This Vehicle
+                </a>
+            </div>
+        </div>
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+    </div>
+
+    <div class="vehicle-info-grid">
+        <div class="info-card glass-card">
+            <div class="icon-wrapper">
+                <i class="fas fa-car"></i>
+            </div>
+            <div class="info-text">
+                <span class="info-label">Make & Model</span>
+                <span class="info-value">{{ doc.make }} {{ doc.model }}</span>
+            </div>
+        </div>
+
+        <div class="info-card glass-card">
+            <div class="icon-wrapper">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <div class="info-text">
+                <span class="info-label">Year</span>
+                <span class="info-value">{{ doc.year }}</span>
+            </div>
+        </div>
+
+        <div class="info-card glass-card">
+            <div class="icon-wrapper">
+                <i class="fas fa-palette"></i>
+            </div>
+            <div class="info-text">
+                <span class="info-label">Color</span>
+                <span class="info-value">
+                    <span class="color-indicator" style="background-color: {{ doc.color | lower | default('white') }};"></span>
+                    {{ doc.color or 'N/A' }}
+                </span>
+            </div>
+        </div>
+
+        <div class="info-card glass-card">
+            <div class="icon-wrapper">
+                <i class="fas fa-id-card"></i>
+            </div>
+            <div class="info-text">
+                <span class="info-label">License Plate</span>
+                <span class="info-value license-plate">{{ doc.license_plat or 'N/A' }}</span>
+            </div>
+        </div>
+
+        <div class="info-card glass-card">
+            <div class="icon-wrapper">
+                <i class="fas fa-boxes"></i>
+            </div>
+            <div class="info-text">
+                <span class="info-label">Number Owned</span>
+                <span class="info-value">{{ doc.number_owned or '0' }}</span>
+            </div>
+        </div>
+
+        <div class="info-card glass-card {% if doc.available %}status-ok{% else %}status-bad{% endif %}">
+            <div class="icon-wrapper">
+                <i class="fas {% if doc.available %}fa-check-circle{% else %}fa-times-circle{% endif %}"></i>
+            </div>
+            <div class="info-text">
+                <span class="info-label">Availability</span>
+                <span class="info-value">{% if doc.available %}Available{% else %}Out of Stock{% endif %}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load FontAwesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* Modern Typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.vehicle-container {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero Section */
+.vehicle-hero {
+    position: relative;
+    border-radius: 24px;
+    padding: 4rem 2rem;
+    margin-bottom: 3rem;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    color: white;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.hero-year {
+    display: inline-block;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin: 0 0 1rem 0;
+    line-height: 1.1;
+    letter-spacing: -1px;
+}
+
+.model-highlight {
+    background: linear-gradient(to right, #4ade80, #3b82f6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    margin: 0;
+    font-weight: 400;
+}
+
+.btn-book {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 14px 36px;
+    border-radius: 30px;
+    text-decoration: none !important;
+    box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    letter-spacing: 0.5px;
+}
+
+.btn-book:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(79, 70, 229, 0.4);
+    color: white !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    .btn-book {
+        box-shadow: 0 10px 25px rgba(79, 70, 229, 0.15);
+    }
+}
+
+/* Background Shapes for Hero */
+.hero-bg-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    animation: float 10s infinite alternate;
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: #4ade80;
+    top: -100px;
+    right: -50px;
+}
+
+.shape-2 {
+    width: 250px;
+    height: 250px;
+    background: #3b82f6;
+    bottom: -100px;
+    left: 10%;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-30px, 50px) scale(1.1); }
+}
+
+/* Grid Layout */
+.vehicle-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+    .glass-card {
+        background: rgba(30, 41, 59, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+    .glass-card:hover {
+        box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+}
+
+.icon-wrapper {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e0e7ff, #ede9fe);
+    color: #4f46e5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+    .icon-wrapper {
+        background: linear-gradient(135deg, #3730a3, #4c1d95);
+        color: #e0e7ff;
+    }
+}
+
+.info-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-label {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .info-label {
+        color: #94a3b8;
+    }
+}
+
+.info-value {
+    font-size: 1.25rem;
+    color: #0f172a;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .info-value {
+        color: #f8fafc;
+    }
+}
+
+.color-indicator {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(0,0,0,0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+    .color-indicator {
+        border: 2px solid rgba(255,255,255,0.2);
+    }
+}
+
+.license-plate {
+    font-family: 'Courier New', Courier, monospace;
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #cbd5e1;
+    letter-spacing: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .license-plate {
+        background: #0f172a;
+        border-color: #334155;
+    }
+}
+
+.status-ok .icon-wrapper {
+    background: #dcfce7;
+    color: #16a34a;
+}
+@media (prefers-color-scheme: dark) {
+    .status-ok .icon-wrapper {
+        background: rgba(22, 163, 74, 0.2);
+        color: #4ade80;
+    }
+}
+
+.status-bad .icon-wrapper {
+    background: #fee2e2;
+    color: #dc2626;
+}
+@media (prefers-color-scheme: dark) {
+    .status-bad .icon-wrapper {
+        background: rgba(220, 38, 38, 0.2);
+        color: #f87171;
+    }
+}
+
+/* =========================================
+   GLOBAL PAGE STYLES (Background & Footer)
+   ========================================= */
+body {
+    background: linear-gradient(120deg, #f0f4f8 0%, #d9e2ec 100%) !important;
+    background-attachment: fixed !important;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.1), transparent 30%),
+                      radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.1), transparent 30%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(120deg, #0f172a 0%, #1e293b 100%) !important;
+        color: #f8fafc !important;
+    }
+    body::before {
+        background-image: radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 30%),
+                          radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.15), transparent 30%);
+    }
+}
+
+/* Glassmorphism for Navbar and Footer */
+nav.navbar, header, footer.web-footer, footer, .web-footer {
+    background: rgba(255, 255, 255, 0.3) !important;
+    backdrop-filter: blur(20px) saturate(150%);
+    -webkit-backdrop-filter: blur(20px) saturate(150%);
+    border: none !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s ease;
+}
+
+nav.navbar, header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+footer.web-footer, footer, .web-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+@media (prefers-color-scheme: dark) {
+    nav.navbar, header, footer.web-footer, footer, .web-footer {
+        background: rgba(15, 23, 42, 0.6) !important;
+    }
+    nav.navbar, header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+    footer.web-footer, footer, .web-footer {
+        border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+    
+    .navbar-brand, .nav-link, .web-footer a, .web-footer p, h1, h2, h3, h4, h5, h6 {
+        color: #f8fafc !important;
+    }
+}
+</style>
+{% endblock %}
